@@ -1,0 +1,3 @@
+CONTAINER ID   IMAGE                 COMMAND                  CREATED       STATUS                      PORTS     NAMES
+fd0c3da5cfcc   nginx:stable-alpine   "/docker-entrypoint.…"   5 hours ago   Exited (0) 11 minutes ago             lab-nginx
+

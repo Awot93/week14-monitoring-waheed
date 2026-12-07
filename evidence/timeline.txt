@@ -1,0 +1,6 @@
+2026-12-07 22:13:59 UTC - BASELINE: nginx up, dashboard UP, alert inactive
+2026-12-07 22:14:37 UTC - FAILURE INJECTED: docker stop lab-nginx
+2026-12-07 22:20:04 UTC - ALERT FIRING observed (NginxDown after 1 minute of probe_success=0)
+2026-12-07 22:26:36 UTC - FIRST CHECK: docker ps -a --filter name=lab-nginx
+2026-12-07 22:28:19 UTC - RECOVERY: docker start lab-nginx
+2026-12-07 22:29:19 UTC - RECOVERED: probe_success=1, alert resolved

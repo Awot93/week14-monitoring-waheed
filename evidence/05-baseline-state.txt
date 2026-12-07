@@ -1,0 +1,1 @@
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"probe_success","instance":"http://nginx:80","job":"blackbox-nginx"},"value":[1796681639.545,"1"]}]}}

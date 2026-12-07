@@ -1,0 +1,15 @@
+Mon Dec  7 18:56:27 UTC 2026
+groups:
+  - name: nginx-alerts
+    rules:
+      - alert: NginxDown
+        expr: probe_success{job="blackbox-nginx"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Nginx is down: the HTTP probe has failed for 1 minute"
+          description: "probe_success has been 0 for 1 minute on {{ $labels.instance }}."
+          first_check: "Run 'docker ps -a --filter name=lab-nginx' to see whether the container is running or exited, then 'docker logs lab-nginx' for the reason."
+
+{"status":"success","data":{"groups":[{"name":"nginx-alerts","file":"/etc/prometheus/alerts.rules.yml","rules":[{"state":"inactive","name":"NginxDown","query":"probe_success{job=\"blackbox-nginx\"} == 0","duration":60,"keepFiringFor":0,"labels":{"severity":"critical"},"annotations":{"description":"probe_success has been 0 for 1 minute on {{ $labels.instance }}.","first_check":"Run 'docker ps -a --filter name=lab-nginx' to see whether the container is running or exited, then 'docker logs lab-nginx' for the reason.","summary":"Nginx is down: the HTTP probe has failed for 1 minute"},"alerts":[],"health":"ok","evaluationTime":0.000257168,"lastEvaluation":"2026-12-07T18:56:25.235221592Z","type":"alerting"}],"interval":15,"limit":0,"evaluationTime":0.000335847,"lastEvaluation":"2026-12-07T18:56:25.235148993Z"}]}}

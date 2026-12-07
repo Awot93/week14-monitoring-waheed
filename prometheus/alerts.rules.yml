@@ -1,0 +1,12 @@
+groups:
+  - name: nginx-alerts
+    rules:
+      - alert: NginxDown
+        expr: probe_success{job="blackbox-nginx"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Nginx is down: the HTTP probe has failed for 1 minute"
+          description: "probe_success has been 0 for 1 minute on {{ $labels.instance }}."
+          first_check: "Run 'docker ps -a --filter name=lab-nginx' to see whether the container is running or exited, then 'docker logs lab-nginx' for the reason."

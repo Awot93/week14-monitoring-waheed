@@ -1,0 +1,8 @@
+Mon Dec  7 17:36:49 UTC 2026
+NAME             IMAGE                           COMMAND                  SERVICE      CREATED         STATUS         PORTS
+lab-blackbox     prom/blackbox-exporter:latest   "/bin/blackbox_expor…"   blackbox     3 minutes ago   Up 3 minutes   9115/tcp
+lab-grafana      grafana/grafana:latest          "/run.sh"                grafana      3 minutes ago   Up 3 minutes   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+lab-nginx        nginx:stable-alpine             "/docker-entrypoint.…"   nginx        3 minutes ago   Up 3 minutes   0.0.0.0:8081->80/tcp, [::]:8081->80/tcp
+lab-prometheus   prom/prometheus:latest          "/bin/prometheus --c…"   prometheus   3 minutes ago   Up 3 minutes   0.0.0.0:9090->9090/tcp, [::]:9090->9090/tcp
+HTTP/1.1 200 OK
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"probe_success","instance":"http://nginx:80","job":"blackbox-nginx"},"value":[1796665009.613,"1"]}]}}
